@@ -1,11 +1,15 @@
 // Freeze the current state into a static copy of the site (docs/) that can be
 // hosted for free on GitHub Pages, so judges can open it even when your PC is off.
-//   node scripts/snapshot.cjs
+//   node scripts/snapshot.cjs [https://your-tunnel.trycloudflare.com]
+// With a URL, the page talks to the live agent and falls back to this snapshot
+// when the agent is offline. Rerun with the new URL whenever the tunnel changes.
 const fs = require("fs");
 const path = require("path");
 const config = require("../lib/config.cjs");
 const { brier } = require("../lib/model.cjs");
 
+const liveUrl = (process.argv[2] || "").replace(/\/$/, "") || null;
+if (liveUrl && !/^https:\/\//.test(liveUrl)) throw new Error("live URL must start with https://");
 const src = path.join(__dirname, "..", "web", "dist");
 // GitHub Pages serves a repo from /docs on the main branch.
 const out = path.join(__dirname, "..", "docs");
@@ -39,10 +43,13 @@ fs.writeFileSync(path.join(out, "api", "stats"), JSON.stringify(stats));
 fs.writeFileSync(path.join(out, "api", "feed"), JSON.stringify(feed));
 fs.writeFileSync(
   path.join(out, "config.js"),
-  `window.BOND=${JSON.stringify({ cluster: config.MARKET_CLUSTER, usdcMint: config.USDC_MINT.toBase58(), rpc: config.WEB_RPC, mainnetRpc: config.WEB_MAINNET_RPC, api: "." })};`,
+  `window.BOND=${JSON.stringify({
+    cluster: config.MARKET_CLUSTER, usdcMint: config.USDC_MINT.toBase58(), rpc: config.WEB_RPC, mainnetRpc: config.WEB_MAINNET_RPC,
+    ...(liveUrl ? { api: liveUrl, fallback: "." } : { api: "." }),
+  })};`,
 );
 // GitHub Pages serves from a sub-path: make asset links relative.
 const idx = path.join(out, "index.html");
 fs.writeFileSync(idx, fs.readFileSync(idx, "utf8").replace(/(href|src)="\//g, '$1="./'));
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
-console.log(`static site written to ${out} (${ms.length} markets)`);
+console.log(`static site written to ${out} (${ms.length} markets)${liveUrl ? ` · live agent: ${liveUrl}` : ""}`);

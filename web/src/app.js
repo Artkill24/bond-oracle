@@ -14,7 +14,9 @@ const USDC_MINT = new PublicKey(CFG.usdcMint || "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPc
 const IS_DEVNET = (CFG.cluster || "devnet") === "devnet";
 const conn = new Connection(CFG.rpc || "https://api.devnet.solana.com", "confirmed");
 const mainnetConn = new Connection(CFG.mainnetRpc || "https://api.mainnet-beta.solana.com", "confirmed");
-const API = CFG.api || "";
+let API = CFG.api || "";
+const FALLBACK = CFG.fallback || null; // static snapshot folder, used when the live agent is offline
+let offline = false;
 const SOLSCAN = (kind, id, cluster) => `https://solscan.io/${kind}/${id}${cluster === "devnet" ? "?cluster=devnet" : ""}`;
 
 const kp = IS_DEVNET ? loadOrCreateBurner() : null;
@@ -61,6 +63,12 @@ function toast(msg, kind = "info") {
 
 // ---------------------------------------------------------------- data
 async function loadApi() {
+  if (FALLBACK) {
+    // Live agent first (tunnel); if it is down, the frozen snapshot.
+    const live = CFG.api && (await fetch(`${CFG.api}/api/stats`, { signal: AbortSignal.timeout(6000) }).then((r) => r.ok).catch(() => false));
+    API = live ? CFG.api : FALLBACK;
+    offline = !live;
+  }
   const [markets, stats, feed] = await Promise.all([
     fetch(`${API}/api/markets`).then((r) => r.json()),
     fetch(`${API}/api/stats`).then((r) => r.json()),
@@ -291,7 +299,9 @@ function render() {
       ["Brier · agent seed", s.brierAgentSeed == null ? "—" : s.brierAgentSeed.toFixed(3)],
       ["Brier · crowd close", s.brierCrowdClose == null ? "—" : s.brierCrowdClose.toFixed(3)],
     ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("");
-    $("#status").textContent = s.tracker?.mode === "snapshot"
+    $("#status").textContent = offline
+      ? `Agent offline right now — showing the last snapshot (${s.cluster}). Trading resumes when the agent is back.`
+      : s.tracker?.mode === "snapshot"
       ? `Static snapshot · markets on ${s.cluster}`
       : `Agent online · markets on ${s.cluster} · watching pump.fun (${s.tracker?.mode || "…"} stream)`;
   }

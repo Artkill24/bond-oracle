@@ -1,1 +1,1 @@
-window.BOND={"cluster":"devnet","usdcMint":"3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ","rpc":"https://api.devnet.solana.com","mainnetRpc":"https://api.mainnet-beta.solana.com","api":"."};
+window.BOND={"cluster":"devnet","usdcMint":"3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ","rpc":"https://api.devnet.solana.com","mainnetRpc":"https://api.mainnet-beta.solana.com","api":"https://sitting-russia-hdtv-folding.trycloudflare.com","fallback":"."};
