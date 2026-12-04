@@ -1,0 +1,30 @@
+{
+  "name": "bond-oracle",
+  "version": "1.0.0",
+  "description": "Autonomous pm-AMM prediction markets on pump.fun graduations",
+  "main": "agent.cjs",
+  "scripts": {
+    "start": "node scripts/build-web.cjs && node agent.cjs",
+    "smoke": "node scripts/devnet-smoke.cjs",
+    "watch": "node scripts/watch-pump.cjs",
+    "test": "node test/offline.cjs",
+    "build:web": "node scripts/build-web.cjs",
+    "demo": "node scripts/build-web.cjs && node scripts/demo-server.cjs",
+    "snapshot": "node scripts/snapshot.cjs",
+    "traction": "node scripts/traction.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0"
+  },
+  "devDependencies": {
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2"
+  }
+}

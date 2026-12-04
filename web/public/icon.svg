@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0d0f12"/>
+  <path d="M96 400 C 180 400, 220 330, 256 256 S 340 112, 416 112" fill="none" stroke="#3ddc97" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="416" cy="112" r="40" fill="#f5c84c"/>
+  <text x="96" y="470" fill="#e8eaed" font-family="Menlo, monospace" font-size="44" font-weight="700">BOND ORACLE</text>
+</svg>

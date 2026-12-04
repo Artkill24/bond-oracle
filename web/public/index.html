@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bond Oracle — prediction markets that run themselves</title>
+  <meta name="description" content="An autonomous agent opens, prices and resolves pm-AMM prediction markets on pump.fun graduations, with on-chain proof." />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="/icon.svg" />
+  <script src="/config.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="kicker">pm-AMM · Solana · autonomous agent</div>
+      <h1>Bond Oracle</h1>
+      <p class="lede">Prediction markets that run themselves. An agent watches pump.fun, opens a market on the launches that matter — <em>“will it graduate before the deadline?”</em> — seeds the odds, and resolves it from on-chain proof. No human writes, prices or settles anything.</p>
+      <p id="status" class="status">Connecting to the agent…</p>
+      <div id="stats" class="stats"></div>
+      <div id="wallet" class="wallet"></div>
+    </section>
+
+    <section>
+      <h2>Live markets</h2>
+      <div id="live" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>Resolved · with proof</h2>
+      <div id="done" class="grid"></div>
+    </section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Watch.</b> Streams every pump.fun trade on Solana mainnet.</li>
+        <li><b>Select.</b> Ranks launches by 10-minute momentum: unique buyers, net SOL, bonding-curve progress.</li>
+        <li><b>Seed.</b> Sets the opening probability and logs why.</li>
+        <li><b>Open.</b> Creates a pm-AMM market: liquidity decays as √(time left), so LPs aren’t wiped out as the answer becomes obvious.</li>
+        <li><b>Resolve.</b> At expiry, reads the curve in a finalized slot: graduated before the deadline → YES, otherwise NO. Ambiguous cases go to review, never a guess.</li>
+        <li><b>Publish.</b> Every open market is a live probability in a public feed: <a href="/api/feed">/api/feed</a>.</li>
+      </ol>
+      <p class="fine">Markets on devnet use test USDC from the pm-AMM faucet: your test wallet is created and funded in this browser. Not financial advice; pump.fun tokens are extremely risky.</p>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
